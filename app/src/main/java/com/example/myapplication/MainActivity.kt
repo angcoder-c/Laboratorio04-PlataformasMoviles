@@ -8,6 +8,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -16,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -49,14 +51,14 @@ fun Laboratorio04() {
             .border(10.dp, Color(0xFF2E7D32))
             .padding(24.dp)
         ,
-        verticalArrangement = Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         // header
         Text(
             text = "Universidad del Valle\nde Guatemala",
-            fontSize = 20.sp,
-            fontWeight = FontWeight.Normal,
+            fontSize = 26.sp,
+            fontWeight = FontWeight.Bold,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
@@ -75,24 +77,37 @@ fun Laboratorio04() {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 // titulo
                 Text(
-                    text = "Laboratorio 04",
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold
+                    text = "Programación de plataformas móviles, Sección 30",
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Normal,
+                    textAlign = TextAlign.Center,
                 )
                 Spacer(modifier = Modifier.height(30.dp))
 
                 // integrantes
-                Row {
+                Row (
+                    modifier = Modifier.fillMaxWidth()
+                ) {
                     Text(
-                        text = "Integrantes: ",
+                        text = "INTEGRANTES",
                         fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Column(horizontalAlignment = Alignment.Start) {
-                        Text("Angel Gabriel Chavez Otzoy")
+                    Column(
+                        horizontalAlignment = Alignment.Start,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            "Angel Gabriel Chavez Otzoy",
+                            textAlign = TextAlign.Center
+                        )
                         Spacer(modifier = Modifier.height(16.dp))
-                        Text("Marco Alejandro Díaz Castañesa")
+                        Text(
+                            "Marco Alejandro Díaz Castañesa",
+                            textAlign = TextAlign.Center
+                        )
                     }
                 }
                 Spacer(modifier = Modifier.height(16.dp))
@@ -100,17 +115,28 @@ fun Laboratorio04() {
                 // catedratico
                 Row {
                     Text(
-                        text = "Catedratico: ",
-                        fontWeight = FontWeight.Bold
+                        text = "CATEDRTICO",
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f)
                     )
-                    Text("Juan Carlos Durini")
+                    Text(
+                        "Juan Carlos Durini",
+                        modifier = Modifier.weight(1f),
+                        textAlign = TextAlign.Center
+                    )
                 }
             }
         }
         // fecha
         Text(
-            text = "10 de agosto del 2025",
-            fontSize = 14.sp,
+            text = "Angel Gabriel Chavez Otzoy",
+            modifier = Modifier
+                .fillMaxWidth(),
+            textAlign = TextAlign.Center
+        )
+
+        Text(
+            text = "24248",
             modifier = Modifier
                 .fillMaxWidth(),
             textAlign = TextAlign.Center
